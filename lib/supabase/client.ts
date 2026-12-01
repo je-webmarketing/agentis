@@ -1,6 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr"
 
-export function createClient() {
+export function createClient(options?: { detectSessionInUrl?: boolean; isSingleton?: boolean }) {
   const supabaseUrl =
     process.env.NEXT_PUBLIC_SUPABASE_URL
 
@@ -21,6 +21,7 @@ export function createClient() {
 
   return createBrowserClient(
     supabaseUrl,
-    supabaseAnonKey
+    supabaseAnonKey,
+    options ? { isSingleton: options.isSingleton, auth: { detectSessionInUrl: options.detectSessionInUrl } } : undefined
   )
 }

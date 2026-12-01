@@ -10,6 +10,8 @@ import {
 
 import { createClient } from "@/lib/supabase/client"
 
+import { authErrorFrench } from "@/lib/security/passwordRecovery"
+
 const supabase = createClient()
 
 export default function ForgotPasswordPage() {
@@ -55,9 +57,7 @@ export default function ForgotPasswordPage() {
       )
     } catch (error: unknown) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Impossible d’envoyer l’email."
+        authErrorFrench(error, "Impossible d’envoyer l’e-mail. Vérifiez l’adresse et réessayez.")
       )
     } finally {
       setSubmitting(false)
@@ -84,12 +84,7 @@ export default function ForgotPasswordPage() {
             Mot de passe oublié
           </h1>
 
-         <Link
-  href="/auth/forgot-password"
-  className="block text-right text-sm font-semibold text-amber-600 hover:text-amber-700"
->
-  Mot de passe oublié ?
-</Link> 
+
 
           <p className="mt-3 text-sm leading-6 text-slate-600">
             Indiquez votre adresse email AGENTIS.

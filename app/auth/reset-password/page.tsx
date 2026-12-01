@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   ArrowLeft,
   CheckCircle2,
@@ -14,15 +14,9 @@ import {
 
 import { createClient } from "@/lib/supabase/client"
 
-const supabase = createClient()
+import { assertRecoverySession, initializeRecovery, recoveryErrorFrench, recoveryMarkerKey } from "@/lib/security/passwordRecovery"
 
-function getErrorMessage(error: unknown) {
-  if (error instanceof Error) {
-    return error.message
-  }
-
-  return "Une erreur inconnue est survenue."
-}
+const supabase = createClient({ detectSessionInUrl: false, isSingleton: false })
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("")
@@ -44,87 +38,56 @@ export default function ResetPasswordPage() {
   const [errorMessage, setErrorMessage] =
     useState("")
 
+  const [needsConfirmation, setNeedsConfirmation] = useState(false)
+  const initialization = useRef<Promise<"ready" | "confirm"> | null>(null)
+
+  async function confirmRecovery() {
+    setCheckingSession(true)
+    setErrorMessage("")
+    try {
+      const status = await initializeRecovery(supabase, window.location.href, window.sessionStorage, true)
+      setSessionReady(status === "ready")
+      setNeedsConfirmation(false)
+      window.history.replaceState({}, document.title, window.location.pathname)
+    } catch (error: unknown) {
+      setErrorMessage(recoveryErrorFrench(error))
+      setNeedsConfirmation(false)
+    } finally { setCheckingSession(false) }
+  }
+
   useEffect(() => {
     let mounted = true
-
-    async function initializeRecovery() {
-      try {
-        setCheckingSession(true)
-        setErrorMessage("")
-
-        /*
-         * Cas 1 :
-         * Supabase a déjà créé la session
-         * de récupération.
-         */
-        const {
-          data: { session },
-          error,
-        } = await supabase.auth.getSession()
-
-        if (error) {
-          throw error
-        }
-
-        if (!mounted) {
-          return
-        }
-
-        if (session) {
-          setSessionReady(true)
-          setCheckingSession(false)
-          return
-        }
-
-        /*
-         * Cas 2 :
-         * on attend que Supabase traite
-         * le lien reçu par email.
-         */
-        const {
-          data: listener,
-        } = supabase.auth.onAuthStateChange(
-          (event, newSession) => {
-            if (!mounted) {
-              return
-            }
-
-            if (
-              event === "PASSWORD_RECOVERY" ||
-              newSession
-            ) {
-              setSessionReady(true)
-              setCheckingSession(false)
-            }
-          }
-        )
-
-        window.setTimeout(() => {
-          if (!mounted) {
-            return
-          }
-
-          setCheckingSession(false)
-
-          listener.subscription.unsubscribe()
-        }, 3000)
-      } catch (error: unknown) {
-        if (!mounted) {
-          return
-        }
-
-        setErrorMessage(
-          getErrorMessage(error)
-        )
-
-        setCheckingSession(false)
-      }
+    initialization.current ??= initializeRecovery(supabase, window.location.href, window.sessionStorage)
+    function observe() {
+      const pending = initialization.current
+      if (!pending) return
+      void pending.then(status => {
+        if (!mounted || initialization.current !== pending) return
+        setSessionReady(status === "ready")
+        setNeedsConfirmation(status === "confirm")
+        if (status === "ready") window.history.replaceState({}, document.title, window.location.pathname)
+      }).catch((error: unknown) => {
+        if (!mounted || initialization.current !== pending) return
+        setErrorMessage(recoveryErrorFrench(error))
+        window.history.replaceState({}, document.title, window.location.pathname)
+      }).finally(() => { if (mounted && initialization.current === pending) setCheckingSession(false) })
     }
-
-    void initializeRecovery()
-
+    function onCallbackChange() {
+      setCheckingSession(true)
+      setSessionReady(false)
+      setNeedsConfirmation(false)
+      setSuccess(false)
+      setErrorMessage("")
+      initialization.current = initializeRecovery(supabase, window.location.href, window.sessionStorage)
+      observe()
+    }
+    observe()
+    window.addEventListener("hashchange", onCallbackChange)
+    window.addEventListener("popstate", onCallbackChange)
     return () => {
       mounted = false
+      window.removeEventListener("hashchange", onCallbackChange)
+      window.removeEventListener("popstate", onCallbackChange)
     }
   }, [])
 
@@ -138,36 +101,14 @@ export default function ResetPasswordPage() {
       setErrorMessage("")
 
       if (password.length < 8) {
-        throw new Error(
-          "Le mot de passe doit contenir au moins 8 caractères."
-        )
+        setErrorMessage("Le mot de passe doit contenir au moins 8 caractères."); return
       }
 
       if (password !== confirmation) {
-        throw new Error(
-          "Les deux mots de passe ne correspondent pas."
-        )
+        setErrorMessage("Les deux mots de passe ne correspondent pas."); return
       }
 
-      /*
-       * Vérification supplémentaire :
-       * une session de récupération doit
-       * réellement exister.
-       */
-      const {
-        data: { session },
-        error: sessionError,
-      } = await supabase.auth.getSession()
-
-      if (sessionError) {
-        throw sessionError
-      }
-
-      if (!session) {
-        throw new Error(
-          "Le lien de réinitialisation n’est plus valide. Demandez un nouveau lien."
-        )
-      }
+      await assertRecoverySession(supabase, window.sessionStorage)
 
       /*
        * Modification du mot de passe
@@ -187,12 +128,18 @@ export default function ResetPasswordPage() {
        * On déconnecte la session temporaire
        * de récupération.
        */
-      await supabase.auth.signOut()
+      window.sessionStorage.removeItem(recoveryMarkerKey)
+      const { error: signOutError } = await supabase.auth.signOut()
+      if (signOutError) {
+        setSessionReady(false)
+        setErrorMessage("Le mot de passe a été modifié, mais la déconnexion n’a pas pu être confirmée. Fermez cet onglet et reconnectez-vous.")
+        return
+      }
 
       setSuccess(true)
     } catch (error: unknown) {
       setErrorMessage(
-        getErrorMessage(error)
+        recoveryErrorFrench(error)
       )
     } finally {
       setSubmitting(false)
@@ -273,7 +220,7 @@ export default function ResetPasswordPage() {
                 pour votre compte AGENTIS.
               </p>
 
-              {!sessionReady && (
+              {!sessionReady && !needsConfirmation && !errorMessage && (
                 <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
                   Le lien de réinitialisation est
                   invalide ou a expiré. Demandez un
@@ -286,6 +233,12 @@ export default function ResetPasswordPage() {
                 <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
                   {errorMessage}
                 </div>
+              )}
+
+              {needsConfirmation && (
+                <button type="button" onClick={() => void confirmRecovery()} className="mt-6 w-full rounded-xl bg-amber-500 px-5 py-3 font-bold text-slate-950">
+                  Vérifier mon lien
+                </button>
               )}
 
               {sessionReady && (
