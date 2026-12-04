@@ -1,3 +1,4 @@
+import { withInvitationAccount } from "@/lib/services/InvitationAccount"
 import { supabaseAdmin } from "@/lib/supabase-admin"
 import { EmailService } from "@/lib/services/EmailService"
 
@@ -305,6 +306,7 @@ const technicalAuthEmail =
     loginIdentifier
   )
    
+    return withInvitationAccount(supabaseAdmin, technicalAuthEmail, contactEmail, async (reservedId, trackCreatedAgent) => {
     /*
      * Envoi de l'invitation Supabase Auth.
      */
@@ -344,7 +346,7 @@ const technicalAuthEmail =
     })
 
 if (inviteError) {
-  throw inviteError
+  throw new Error("Impossible de générer le lien d’invitation.")
 }
 
 const user =
@@ -366,46 +368,8 @@ if (!inviteUrl) {
       )
     }
 
-    if (!contactEmail) {
-  try {
-    await supabaseAdmin
-      .auth
-      .admin
-      .deleteUser(user.id)
-  } catch (cleanupError) {
-    console.error(
-      "Impossible de nettoyer l’utilisateur Auth sans email de contact :",
-      cleanupError
-    )
-  }
-
-  throw new Error(
-    "Une adresse email de contact est obligatoire pour envoyer l’invitation."
-  )
-}
-
-try {
-  await EmailService.sendInvitation({
-    to: contactEmail,
-    inviteUrl,
-    recipientName:
-      normalizeText(payload.prenom),
-  })
-} catch (emailError) {
-  try {
-    await supabaseAdmin
-      .auth
-      .admin
-      .deleteUser(user.id)
-  } catch (cleanupError) {
-    console.error(
-      "Impossible de nettoyer l’utilisateur Auth après erreur d’envoi :",
-      cleanupError
-    )
-  }
-
-  throw emailError
-}
+    if (user.id !== reservedId) throw new Error("Identité Auth incohérente.")
+    if (!contactEmail) throw new Error("Adresse de contact obligatoire.")
 
     /*
      * Création / synchronisation du profil.
@@ -486,9 +450,7 @@ try {
                 payload.service_id
               ),
 
-            actif:
-              payload.actif ??
-              true,
+            actif: false,
 
             updated_at:
               new Date().toISOString(),
@@ -500,28 +462,7 @@ try {
         .select(profileSelect)
         .single()
 
-    if (profileError) {
-      /*
-       * L'utilisateur Auth a déjà été créé.
-       * On tente de nettoyer pour éviter
-       * un compte Auth sans profil AGENTIS.
-       */
-      try {
-        await supabaseAdmin
-          .auth
-          .admin
-          .deleteUser(user.id)
-      } catch (
-        cleanupError
-      ) {
-        console.error(
-          "Impossible de nettoyer l’utilisateur Auth après erreur profil :",
-          cleanupError
-        )
-      }
-
-      throw profileError
-    }
+    if (profileError) throw new Error("Impossible de préparer le profil utilisateur.")
     
   {
   const agentName =
@@ -567,8 +508,9 @@ try {
     )
   }
 
+  trackCreatedAgent(createdAgent.id)
+
   const {
-    data: linkedProfile,
     error: linkError,
   } = await supabaseAdmin
     .from("profiles")
@@ -581,21 +523,7 @@ try {
     .select(profileSelect)
     .single()
 
-  if (linkError) {
-    try {
-      await supabaseAdmin
-        .from("agents")
-        .delete()
-        .eq("id", createdAgent.id)
-    } catch (cleanupError) {
-      console.error(
-        "Impossible de nettoyer la fiche agent après erreur de liaison :",
-        cleanupError
-      )
-    }
-
-    throw linkError
-  }
+  if (linkError) throw new Error("Liaison de la fiche agent impossible.")
 
   /*
    * Sites gérés par un responsable de site.
@@ -674,8 +602,14 @@ try {
     }
   }
 
-  return linkedProfile as ProfileRecord
+  // Prepare inactive; do not send a usable invitation until business writes succeed.
+  await EmailService.sendInvitation({ to: contactEmail, inviteUrl, recipientName: normalizeText(payload.prenom) })
+  const { data: activated, error: activationError } = await supabaseAdmin.from("profiles")
+    .update({ actif: payload.actif ?? true }).eq("id", user.id).eq("actif", false).select(profileSelect).single()
+  if (activationError || !activated) throw new Error("Activation du compte non confirmée.")
+  return activated as ProfileRecord
 }
+    })
 },
   /*
    * =====================================================
