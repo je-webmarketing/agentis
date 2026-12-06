@@ -1,0 +1,8 @@
+[build]
+  publish = "public"
+  functions = "functions"
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/maintenance"
+  status = 200
+  force = true

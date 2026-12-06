@@ -1,0 +1,22 @@
+{
+  "agentis_files_select": {
+    "command": "SELECT",
+    "action": "view",
+    "predicate": "bucket_id IN('documents-rh','agent-documents')AND private.agentis_document_file_authorized_v1('view',name)"
+  },
+  "agentis_files_insert": {
+    "command": "INSERT",
+    "action": "create",
+    "predicate": "bucket_id IN('documents-rh','agent-documents')AND private.agentis_document_file_authorized_v1('create',name)"
+  },
+  "agentis_files_update": {
+    "command": "UPDATE",
+    "action": "edit",
+    "predicate": "bucket_id IN('documents-rh','agent-documents')AND private.agentis_document_file_authorized_v1('edit',name)"
+  },
+  "agentis_files_delete": {
+    "command": "DELETE",
+    "action": "delete",
+    "predicate": "bucket_id IN('documents-rh','agent-documents')AND private.agentis_document_file_authorized_v1('delete',name)"
+  }
+}

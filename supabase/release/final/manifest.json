@@ -1,0 +1,251 @@
+{
+  "production_authorized": false,
+  "automatic_execution": false,
+  "target_database": "postgres",
+  "postgres_version": "17.6",
+  "stages": [
+    {
+      "order": 1,
+      "file": "01-authorization-sources-v1.sql",
+      "source": "supabase/manual/authorization-sources-v1.sql",
+      "source_sha256": "b98dea3ad49ca104533e1b90b6b704c58dc806876eed371f6136f2bd16bcfb43",
+      "sha256": "6ad3b48757d367e810a8f33338692351d490590aac3c575f20363432a6b6d07c",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_permissions_isolated_review",
+        "agentis.release_sources_indirect_writers_reviewed",
+        "agentis.release_assigned_role_deletion_strategy"
+      ],
+      "previous_validated_sha256": "285807df05a8d4f1879b52eb52fc6998370a19de127b4b9d08d0542a6e7b86d0"
+    },
+    {
+      "order": 2,
+      "file": "02-effective-permissions-v1.sql",
+      "source": "supabase/manual/effective-permissions-v1.sql",
+      "source_sha256": "17b37481583811683dfae80aab109297d5c58aad974dac3e6e7ed0fa14ca0b65",
+      "sha256": "2a794d1e869cc412bceb36701ebc50b9a1727f0c05d4d8bbfcc1cedb1ef2b68b",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_permissions_isolated_review"
+      ],
+      "previous_validated_sha256": "8585e4e852ed35df1c32f3a6d9ffa8b27276ce570d9471547c58b7806e2377d9"
+    },
+    {
+      "order": 3,
+      "file": "03-sites-effective-permissions-adapter-v1.sql",
+      "source": "supabase/manual/sites-effective-permissions-adapter-v1.sql",
+      "source_sha256": "79ca122eaab606f076ab064f992a30daad3577052e9d9dc02018405d7784a1bf",
+      "sha256": "5ffea85a8adabc71d1ec9d4317d90ea6df9ab9187e7e3b8b281155f57158c5e5",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_permissions_isolated_review"
+      ],
+      "previous_validated_sha256": "daa24eecca528d92f70cfd5609bacace145e31539231d9658f017f4588d683b6"
+    },
+    {
+      "order": 4,
+      "file": "04-site-references-v1.sql",
+      "source": "supabase/manual/site-references-v1.sql",
+      "source_sha256": "f4c7b336b1ced225f82bc201e63d7fd21a578e35695699cbc3f39ea019f5d6ea",
+      "sha256": "c06dc56d2025a9c4659b399706c268bc02a8601adcb3bef3f452bfb677d72b26",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_sites_business_metadata_reviewed",
+        "agentis.release_sites_isolated_review"
+      ],
+      "previous_validated_sha256": "9e1c88875e45b35478efaf6d8d4b493630bb933bfb5b047989a3871ddca125b9"
+    },
+    {
+      "order": 5,
+      "file": "05-sites-security-phase3.sql",
+      "source": "supabase/manual/sites-security-phase3.sql",
+      "source_sha256": "ec995098be29cb7e13893c676dfa74c2ee8bbed061a2fd0ce088a7336bfe4628",
+      "sha256": "ff18715a0ce69f86fc5fae788a1c32ff6c6eb7e64a3bf78b4c3686ec7a84337b",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_sites_business_metadata_reviewed",
+        "agentis.release_sites_isolated_review"
+      ],
+      "previous_validated_sha256": "0099c083fbed61596eeec25e11b012b6b1331ea0af4e20190bd542b6c8619977"
+    },
+    {
+      "order": 6,
+      "file": "06-sites-rpc-security-v2.sql",
+      "source": "supabase/manual/sites-rpc-security-v2.sql",
+      "source_sha256": "6d09ee5ca1f4de57b02efb2ff8b7b8f5f96b0a35ffe065fa0254245c43ab3026",
+      "sha256": "78e8dc1456f85bbd131f10f2076e172d799bc22e58c6843d440fdaa1dceb8a86",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_sites_business_metadata_reviewed",
+        "agentis.release_sites_isolated_review"
+      ],
+      "previous_validated_sha256": "b7bec32f7666fea480cf3baf7675a9493640ca937582d5bb554e5a7f8a34e723"
+    },
+    {
+      "order": 7,
+      "file": "07-sites-professional-assignments-v2.sql",
+      "source": "supabase/manual/sites-professional-assignments-v2.sql",
+      "source_sha256": "f4b17567a904e7bd0f6283bdb46926cb55c56739a493a6ad0bbba9454d7bd33f",
+      "sha256": "ba0941c5b55460a40795432f6c1292ff41ec6fcbe8ac8dbca69c01f5d7cb9391",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_sites_business_metadata_reviewed",
+        "agentis.release_sites_isolated_review"
+      ],
+      "previous_validated_sha256": "b6985b6d71aac9f8efce6b3ad96084d239fe0c3c2d55e22291bcad20c81c3f7e"
+    },
+    {
+      "order": 8,
+      "file": "08-planning-security-v1.sql",
+      "source": "supabase/manual/planning-security-v1.sql",
+      "source_sha256": "56ed17eab1772601b05e22b7476a6a3b83252f3a3f6afb12e38eba39df32114f",
+      "sha256": "6f13c3e018c7266b352860cd48b6f5f2d17ad4a6b8ed9ee8c7281c175bd77fb2",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_planning_isolated_review"
+      ],
+      "previous_validated_sha256": "408437aba71da314e06f3bd4f106f1ffcead949a9c7db1fcf5bf2aec6a3758fb"
+    },
+    {
+      "order": 9,
+      "file": "09-planning-business-security-v1.sql",
+      "source": "supabase/manual/planning-business-security-v1.sql",
+      "source_sha256": "ed9ca5c06183e048b69e18df6c50c20ce91783db80dc68e12559973a4dbe4f55",
+      "sha256": "a2ff2eaaa6915c3ad71cfe920e9560de71ae27c68516a417eb3b0736e86b00d7",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "9cfa45d03d41f80a8606804806857ff550257983d58a2c87ee3a84ae146283be"
+    },
+    {
+      "order": 10,
+      "file": "10-replacement-finalization-v2.sql",
+      "source": "supabase/manual/replacement-finalization-v2.sql",
+      "source_sha256": "2fcd649368346ff562f38f0f36b20ccbf77c76780e7cc6c929f87b3849e48a8f",
+      "sha256": "379321f18c5c5ec01277ae4d5e4b537957b781083d54a7d9453cf64b4b8192b0",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "86be11a936383e23a739847d6e611e26319443e4aba96a03f427e427daaa8752"
+    },
+    {
+      "order": 11,
+      "file": "11-atomic-planning-import-v1.sql",
+      "source": "supabase/manual/atomic-planning-import-v1.sql",
+      "source_sha256": "7f26633090e85e3cc054b065aa0a7d30e6c9375fd7f8711e02435c29fca02a87",
+      "sha256": "6b4402c43600abbe3bd4cdaafc299970eef7ba33b6eef4bf72fa362496a2bdec",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "a24b55d48d5fd142a6cc8da6987698b4a7e8bb6f7e9c5f0c8f3a8a3882bdebc9"
+    },
+    {
+      "order": 12,
+      "file": "12-absence-sync-v1.sql",
+      "source": "supabase/manual/absence-sync-v1.sql",
+      "source_sha256": "f9c2b3a5c83d40ef313c9a46f6c3fa70fee2205902e7f5cb391a860d7691b83e",
+      "sha256": "138cc8a265efb4ec144b3a3397ae9e50103e3da320b9639a7e8dcb1da019c994",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "a9913948fb46299c120e2a2174b106e2655e322f940ea2a40ef2a7539f824555"
+    },
+    {
+      "order": 13,
+      "file": "13-periscolaire-security-v1.sql",
+      "source": "supabase/manual/periscolaire-security-v1.sql",
+      "source_sha256": "c170cd0a37701baeb3a249c8859438ce3d03550e676b73e3430664e2462874ae",
+      "sha256": "96622e3a21a0f83710b6a1404950c8b7c3377adc66c6fd29071a888edd068f15",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "d05be44de0487414d3d2e635f21aafcea5d8a4ffe285b481be9b86c6c5b24967"
+    },
+    {
+      "order": 14,
+      "file": "14-global-transversal-security-v1.sql",
+      "source": "supabase/manual/global-transversal-security-v1.sql",
+      "source_sha256": "2ef4eaf648c6b07479bc332d01dc40951823526541d2fea2eca892182ac3bae4",
+      "sha256": "acbbec196ec9f72837a9c4361727125e2d2e6b7ff1b22e121170461804d905a8",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "0c8d0507af5044280a8ab6939a9b8cc09088c0d9ff2dc03ec21d8a284c6ba8a2"
+    },
+    {
+      "order": 15,
+      "file": "15-global-complement-security-v1.sql",
+      "source": "supabase/manual/global-complement-security-v1.sql",
+      "source_sha256": "99c4dc548adb4f99d5cf8319550aeda25cda2ee4dd63b708cd7e46259bd73c63",
+      "sha256": "578df1c9ca4a00b171fdd48654ed31f2d12cb71adcb1e33c0a40b3683fc344b6",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "d98533e633251574dbae01782c9976c728fb99ae03b668cf32555a9af9472b67"
+    },
+    {
+      "order": 16,
+      "file": "16-planning-requirements-atomic-v1.sql",
+      "source": "supabase/manual/planning-requirements-atomic-v1.sql",
+      "source_sha256": "01785fbc63ac8da37aea2bac37ac313de0e8a3cae8e6e1c040fca0ca1134e287",
+      "sha256": "f3faab95a0662773a5e397ea14c2dc5d2e61a0071290c4a3b89a2505da10d3d1",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "9b232f8b4dbc667fc1892cfe24bfdebeb5d86bbfa0a41ff46d92665a6e6b905d"
+    },
+    {
+      "order": 17,
+      "file": "17-professional-affectations-access-v1.sql",
+      "source": "supabase/manual/professional-affectations-access-v1.sql",
+      "source_sha256": "b096b4a251e3ff6e892425e7b793961ac6526e5e09a1e82951cde8f54482da02",
+      "sha256": "8e02c8fdfe251ae04f981e5cc78471e4f29d83d4ebbda9b2ca87b0c9054c4e21",
+      "status": "prepared_guard_and_seal_change_see_validation",
+      "required_review_settings": [
+        "agentis.release_business_execution_requested"
+      ],
+      "previous_validated_sha256": "ca8562770b40b695b7deb77958e52b7bcea388f74928bdcd014d70d0b8428a63"
+    },
+    {
+      "order": 18,
+      "files": [
+        "storage/18a-helper.sql",
+        "storage/18-review-indirect.sql",
+        "storage/18-approve-rls-review.sql",
+        "storage/18c-verify-receipt.sql"
+      ],
+      "source": "supabase/manual/document-storage-security-v1.sql",
+      "source_sha256": "7866bc12b27b39204552ad28d474c42686c424aebd7c21378a13ded41d96c57e",
+      "status": "platform_managed_rls_catalog_review_required",
+      "strategy": "platform_managed_rls",
+      "native_acl_mutations": false,
+      "policy_method": "official_dashboard",
+      "dashboard_definitions": "storage/18-policy-definitions.json",
+      "optional_policy_sql": "storage/18b-policies-owner.sql"
+    }
+  ],
+  "supporting_files": {
+    "scripts/prepare-final-deployment.py": "8d052d238fd6cfe8fd354a65183c9f2b21daedd7b94e3825b6c4bd9ee2d8a5b6",
+    "scripts/test-final-deployment-local.py": "fd2c2c6e1f08c2e7d01b88fed25af1ebeb1d7bc94aad42a4872d27d562e6ae51",
+    "scripts/test-storage-rls-local.py": "5124602cddfbd94fd6831774d3fc99e8b8c84b0b9f18656a25da0d74b871b959",
+    "docs/storage-supported-rls.md": "1f6b9ab3456f1386d77856346b2619b70cd293b9bb017bbd44fe42ecfbab0efe",
+    "tests/final-deployment-package.test.mjs": "3aeafa3a6a58b5ead55b3e9da13d1d5de9516be812edc9f8f351a55d4494f9eb",
+    "docs/secure-deployment-preparation.md": "f1c45b52e23a21c23c6702cdfc4ed23b328e075738276bd36cc68210dd259f79",
+    "releases/global-maintenance/netlify.toml": "33d9a4171fd709e463b9d88787a41f17f55587335fc73af9146c9ceb664adbd6",
+    "releases/global-maintenance/functions/maintenance.mjs": "07b25be1cb53a5f68278d1ec37b8fb6f393d8889818abc7c41f99b7e72fe6250",
+    "releases/global-maintenance/public/index.html": "62b7b858720c669d4f7b4aebe50edd9349115348d11f45b9bbe3c58a58a13b11"
+  },
+  "application": {
+    "archive": "releases/global-secure-application/application.tar.gz",
+    "sha256": "b499dc66de09a132068e260bc3c61e31c240508eb7e4edc28231a2cbb62ad2a3",
+    "manifest_sha256": "380a869ea33716de558abb777570d76b338a904ada413a8fa90d20584cb3ecbd"
+  }
+}

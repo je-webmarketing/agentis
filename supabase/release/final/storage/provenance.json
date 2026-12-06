@@ -1,0 +1,13 @@
+{
+  "guide_url": "https://supabase.com/docs/guides/storage/security/access-control",
+  "retrieved_source": "https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/content/guides/storage/security/access-control.mdx",
+  "retrieved_sha256": "1646a958a3b0038a2ed89aa8eda1a24cbce9678e79810db845fbac3c8ba83096",
+  "retrieval_date": "2026-12-06",
+  "kb_url": "https://supabase.com/kb/troubleshooting/revoking-privileges-on-storage-pg_cron-vault-and-extension-objects-has-no-effect-916576",
+  "kb_access": "blocked by proxy HTTP 403; not claimed as read",
+  "kb_architecture_claim": "user-provided report; corroborating official RLS guide retrieved",
+  "local_metadata_public_private_functions_checked": 26,
+  "storage_dynamic_or_session_sql_hits": [],
+  "local_ordinary_login_attributes_available": false,
+  "current_project_access": false
+}

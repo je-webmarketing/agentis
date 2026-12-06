@@ -1,0 +1,261 @@
+{
+  "revision": "supported Storage RLS, native CRUD ACLs retained",
+  "targeted_sql_checks": 43,
+  "targeted_sql_failed": 0,
+  "package_tests": 8,
+  "package_tests_failed": 0,
+  "strategy": "platform_managed_rls",
+  "native_acls_modified": false,
+  "checks": [
+    {
+      "name": "dedicated container name is unused",
+      "passed": true
+    },
+    {
+      "name": "network none, no published ports, no repository mount",
+      "passed": true
+    },
+    {
+      "name": "full helper refuses a catalog not matching managed Storage metadata",
+      "passed": true
+    },
+    {
+      "name": "residual native CRUD grants accepted with ordinary NOLOGIN roles and RLS",
+      "passed": true
+    },
+    {
+      "name": "native ACLs remain present, not falsely reported as revoked",
+      "passed": true
+    },
+    {
+      "name": "retired ACL script cannot modify native grants",
+      "passed": true
+    },
+    {
+      "name": "ordinary LOGIN is rejected",
+      "passed": true
+    },
+    {
+      "name": "TRUNCATE bypassing RLS is rejected",
+      "passed": true
+    },
+    {
+      "name": "ordinary trigger attachment privilege is rejected",
+      "passed": true
+    },
+    {
+      "name": "ordinary native privilege delegation is rejected",
+      "passed": true
+    },
+    {
+      "name": "native Storage ownership changes are rejected",
+      "passed": true
+    },
+    {
+      "name": "disabled object RLS is rejected",
+      "passed": true
+    },
+    {
+      "name": "ordinary bucket-setting policy is rejected",
+      "passed": true
+    },
+    {
+      "name": "indirect Storage view exposed through Data API is rejected",
+      "passed": true
+    },
+    {
+      "name": "unsealed arbitrary-SQL definer routine is rejected",
+      "passed": true
+    },
+    {
+      "name": "unsealed privileged Storage read wrapper is rejected",
+      "passed": true
+    },
+    {
+      "name": "quoted Storage identifiers in a privileged wrapper are rejected",
+      "passed": true
+    },
+    {
+      "name": "unqualified Storage table through search_path in privileged wrapper is rejected",
+      "passed": true
+    },
+    {
+      "name": "privileged wrapper in the exposed GraphQL schema is also rejected",
+      "passed": true
+    },
+    {
+      "name": "indirect-path and login-role reviews cannot be assumed",
+      "passed": true
+    },
+    {
+      "name": "untrusted SQL login able to assume authenticated cannot be silently approved",
+      "passed": true
+    },
+    {
+      "name": "native Storage schema cannot be exposed as a generic Data API RPC schema",
+      "passed": true
+    },
+    {
+      "name": "full finalizer retains native protection fingerprints guard (no fixture forgery)",
+      "passed": true
+    },
+    {
+      "name": "incomplete four-policy set writes no receipt",
+      "passed": true
+    },
+    {
+      "name": "public bucket writes no receipt",
+      "passed": true
+    },
+    {
+      "name": "login inventory drift after approval writes no receipt",
+      "passed": true
+    },
+    {
+      "name": "callable RPC inventory drift after approval writes no receipt",
+      "passed": true
+    },
+    {
+      "name": "honest RLS strategy receipt records that native ACLs were not modified",
+      "passed": true
+    },
+    {
+      "name": "stage18 component receipt committed only after RLS and SQL/login checks",
+      "passed": true
+    },
+    {
+      "name": "new allow policies do not reopen Storage while deployment is frozen",
+      "passed": true
+    },
+    {
+      "name": "policy drift between stage18 receipt and reopening is rejected",
+      "passed": true
+    },
+    {
+      "name": "standard RH reads both permitted documents but no backup object",
+      "passed": true
+    },
+    {
+      "name": "standard agent reads only own document",
+      "passed": true
+    },
+    {
+      "name": "custom explicit documents.view respects primary site perimeter; supplementary assignment gives no RH access",
+      "passed": true
+    },
+    {
+      "name": "empty custom role never inherits super_admin document access",
+      "passed": true
+    },
+    {
+      "name": "anonymous SQL sees no documents despite residual SELECT grant",
+      "passed": true
+    },
+    {
+      "name": "anonymous INSERT denied despite residual INSERT grant",
+      "passed": true
+    },
+    {
+      "name": "view-only custom role cannot upload despite native INSERT grant",
+      "passed": true
+    },
+    {
+      "name": "out-of-scope UPDATE/DELETE changes zero rows",
+      "passed": true
+    },
+    {
+      "name": "ordinary RH cannot write backup objects",
+      "passed": true
+    },
+    {
+      "name": "native Storage ACLs unchanged end to end, grantors retained",
+      "passed": true
+    },
+    {
+      "name": "containment denies document access without reopening anonymous grants",
+      "passed": true
+    },
+    {
+      "name": "dedicated container removed",
+      "passed": true
+    }
+  ],
+  "limits": {
+    "storage_catalog": "simplified fictional SQL fixture",
+    "full_native_storage_positive_test": false,
+    "native_hash_guard_refusal_tested": true,
+    "rls_and_indirect_role_checks_executed": true,
+    "jwt_claims": "SQL fixture simulation, not real Auth in this run",
+    "native_acls_modified_in_release": false
+  },
+  "tested_sql_sha256": {
+    "07-sites-professional-assignments-v2.sql": "ba0941c5b55460a40795432f6c1292ff41ec6fcbe8ac8dbca69c01f5d7cb9391",
+    "00-approve-recovery.sql": "0cc6d49b372457d1e0377a91ed5963d9adacd95c204cfed941b7efb2a2b3b064",
+    "10-replacement-finalization-v2.sql": "379321f18c5c5ec01277ae4d5e4b537957b781083d54a7d9453cf64b4b8192b0",
+    "14-global-transversal-security-v1.sql": "acbbec196ec9f72837a9c4361727125e2d2e6b7ff1b22e121170461804d905a8",
+    "12-absence-sync-v1.sql": "138cc8a265efb4ec144b3a3397ae9e50103e3da320b9639a7e8dcb1da019c994",
+    "02-effective-permissions-v1.sql": "2a794d1e869cc412bceb36701ebc50b9a1727f0c05d4d8bbfcc1cedb1ef2b68b",
+    "99-reopen.sql": "bbb92edabb69dbb615a396d5fe57f479a1de05583e6df045aa1f7c12efd42f63",
+    "17-professional-affectations-access-v1.sql": "8e02c8fdfe251ae04f981e5cc78471e4f29d83d4ebbda9b2ca87b0c9054c4e21",
+    "13-periscolaire-security-v1.sql": "96622e3a21a0f83710b6a1404950c8b7c3377adc66c6fd29071a888edd068f15",
+    "05-sites-security-phase3.sql": "ff18715a0ce69f86fc5fae788a1c32ff6c6eb7e64a3bf78b4c3686ec7a84337b",
+    "01-authorization-sources-v1.sql": "6ad3b48757d367e810a8f33338692351d490590aac3c575f20363432a6b6d07c",
+    "09-planning-business-security-v1.sql": "a2ff2eaaa6915c3ad71cfe920e9560de71ae27c68516a417eb3b0736e86b00d7",
+    "03-sites-effective-permissions-adapter-v1.sql": "5ffea85a8adabc71d1ec9d4317d90ea6df9ab9187e7e3b8b281155f57158c5e5",
+    "00-capture.sql": "8022f90f4bfb81da93de336989356025876f0d52a6a7fb18eb67d496dae4bad3",
+    "operator-settings.example.sql": "384d96a229cd3f448080ae4288db8f4635e716aa4b93946c9fbf1b3f561566bf",
+    "01-freeze.sql": "e9544ed5ee7eb9d0164104e9df0b0bb59c0b2f8d765d691e0c9b57e423efc585",
+    "16-planning-requirements-atomic-v1.sql": "f3faab95a0662773a5e397ea14c2dc5d2e61a0071290c4a3b89a2505da10d3d1",
+    "08-planning-security-v1.sql": "6f13c3e018c7266b352860cd48b6f5f2d17ad4a6b8ed9ee8c7281c175bd77fb2",
+    "06-sites-rpc-security-v2.sql": "78e8dc1456f85bbd131f10f2076e172d799bc22e58c6843d440fdaa1dceb8a86",
+    "11-atomic-planning-import-v1.sql": "6b4402c43600abbe3bd4cdaafc299970eef7ba33b6eef4bf72fa362496a2bdec",
+    "preflight-readonly.sql": "ce09da322a8f2d1bf1f3db3d39527cc13d707da8a4aa31757a3ef27ad1f34026",
+    "15-global-complement-security-v1.sql": "578df1c9ca4a00b171fdd48654ed31f2d12cb71adcb1e33c0a40b3683fc344b6",
+    "04-site-references-v1.sql": "c06dc56d2025a9c4659b399706c268bc02a8601adcb3bef3f452bfb677d72b26",
+    "recovery/03-reapply-safe-function.sql": "288e27ef90219d76af51319db3505da55fcb11792e153dda8b725aa75bf4a376",
+    "recovery/02-status.sql": "9202107bcf4d3bb517de8f57b5e153179c48f0e7193c2cbf9851e721af1e1ebe",
+    "recovery/01-contain.sql": "1e452662a0de5b6d9d8b64aa2ae06db638c0a5767aed755c2d496cb8fb0fafb6",
+    "recovery/04-verify-resume.sql": "4406ed727b5828cff3b031c4cb9cc7ff6b176299d1039297e39440235e77de90",
+    "run/01.sql": "b89bbe5145546d4e759cb01157f042504bf52c3ba1b053c67221a146a8409703",
+    "run/17.sql": "d04e6a252c84c633e0d6661c02b2f2bc67515440a31c0f155a6d656927b4d452",
+    "run/18-review.sql": "9af4b1f8b3a8b677ac5eb91601de3c3f7ff32866208fabbf00a993506ee4f76a",
+    "run/18b.sql": "318371ff5c32a1106109ddab3c36ca8a579fbc70b8ddd0d38698a6b0d4b334ae",
+    "run/18a.sql": "57affae9195a0a2887e46739426e148df390ac434cca8843dfe5c504119acb39",
+    "run/00-freeze.sql": "a44ce8ca64e1eca39c036545c340b00ca660e6dc80bf2065aa12c000d6727c37",
+    "run/08.sql": "4017d09d71203fcdb233ee733ee16bc87e48fba8f9ccf53f005fc8e4f0cba81a",
+    "run/10.sql": "c7d6b6e0b9a5b399765f71a5cd52bfe8701333066a9e73097dca8bc286f514a2",
+    "run/11.sql": "af088a486c888868ff97cae080cfa903c21c6829a6898d09c984c01079d2b827",
+    "run/00-approve-recovery.sql": "d4a9a05aeb07bd671aee5cd5487c085c1d62e41a780cc581e8232b6c5f7ffaa8",
+    "run/13.sql": "1312918cf1bd83d9914ae8795cc210b509ea5d02049b6ba7879398a0b9117141",
+    "run/09.sql": "dccd07113314c741ee14235b7df5ed699f97fd743f319e6f1d3a5fa161eb4878",
+    "run/18-acl.sql": "64b6789a4708fb0e60346134a8afa6eff479ef4343e816140a24c1885df43121",
+    "run/05.sql": "1df879de8cf7e9f0cf036368849a096509a6af15a02733417a6bff3cc8d0950f",
+    "run/02.sql": "975de74595a6fa7c76068226d4e42a33b02c9989394b8258db47437131fe6a95",
+    "run/99-reopen.sql": "a454f4b12686d5fbe38519c0cbbb16aea7b70d1504eb78574ffdf62ce4c5dd0f",
+    "run/18c.sql": "1b8e93474d6763168d3f28c99341a93f2b3781a52538a16189b981d056289637",
+    "run/12.sql": "186211acd176f7a18c1e8b98dfbba65c2f5308c68e87b8f207adccd0c6926586",
+    "run/00-capture.sql": "1d7651873560849036cc7f46f761b5c35ffac5d73fb9100cca9f64db3b6c6568",
+    "run/07.sql": "078f93c301481d7da4a9a7a1afd3718f2c4217858dafd349648374d17858edf9",
+    "run/04.sql": "970db249f6b9b87e5a58b68ab4006fe7c046f5815a1b4305c248d168864673a1",
+    "run/06.sql": "76c1964e3213deb815a02039a980359902b5eca56657d54579e3a1d96f2ac0fa",
+    "run/16.sql": "3eaf05b6c21e5a0b4232990d1190d30fd0cf0fcd43035a1d2a9e81a0be8b823c",
+    "run/03.sql": "68db7755f60e3795ee71fb7a6effb5dca7f3a8246068bae81d7d0aff4ed80a89",
+    "run/15.sql": "29108ee388207e9675abbf85963c877c17a0148aeff2c68f1995498f5684826f",
+    "run/18-approve-review.sql": "379cdecdb825ac3ac3d50c81c9c7e0abba212116edf4e647b56818b51452d58a",
+    "run/14.sql": "5afaad2c66dd2f8e847ef9d4d5ce54d69d0a2b1f60acc3b4496d734f0b7cbcbe",
+    "storage/18a-helper.sql": "3e4c0ced99180a02e53299c883caf43f7f3e0bba8c685a12bd79eb1b985d550c",
+    "storage/18-approve-rls-review.sql": "3b1a2066cf884acc680b5b692d17e7c57815fcd18c58a5501974f177306610f4",
+    "storage/18-review-indirect.sql": "db0cbd395e17aaf9689b4f51b2244846e44ec8c571a1e79fd4b95239fff67cce",
+    "storage/18-acl-owner.sql": "0d03844e5afc57d2992c37e281026a71812f1e5b7e1a932c7380fd1290d1555a",
+    "storage/18-review-support.sql": "7fc2f7b1166378646a1197e4a8f61775ea9643dc6f89c96016d05f5a99a285b2",
+    "storage/18c-verify-receipt.sql": "b8f45baefbf0e5c7a1592cbc17fd609d77e825a5bc7660e0d9096bb6ff1be1b4",
+    "storage/18b-policies-owner.sql": "10e4363396aadc85aca3528c2a497714d4c54b819a38870a00b9133a0aac072f"
+  },
+  "prior_suites_not_rerun": true,
+  "current_project_access": false,
+  "ordinary_login_status_in_current_project": "not inferred; required live preflight enforces NOLOGIN",
+  "sql_paths_live_review": "required explicit snapshot approval; not inferred from old exports",
+  "cleanup": true,
+  "production_authorized": false,
+  "decision": "GO technical for supported RLS release package. Live project/roles/API schema inventory and privileged-producer freeze remain required before execution."
+}
